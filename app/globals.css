@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/* ===== THEME VARIABLE (optional aja) ===== */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ===== BASE STYLE ===== */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Sora', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== TRANSITIONS ===== */
+h1,
+h2,
+p {
+  transition: all 0.2s ease-in-out;
+}
