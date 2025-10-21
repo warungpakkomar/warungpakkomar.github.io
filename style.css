@@ -1,0 +1,189 @@
+/* Fonts & Base */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Sora', sans-serif;
+  color: #000;
+  background-color: #f4f4f4;
+  position: relative;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background grid */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#444 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: 0;
+}
+
+/* Content wrapper */
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Title */
+.title-section h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  border: 4px solid #000;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  display: inline-block;
+  box-shadow: 8px 8px 0 #000;
+  text-align: center;
+}
+
+.title-section p {
+  margin-top: 1rem;
+  font-weight: 600;
+  max-width: 28rem;
+  text-align: center;
+}
+
+/* Promo Banner */
+.promo-banner {
+  margin: 2rem 0;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffe600;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  text-align: center;
+  animation: pulse 1.5s infinite;
+}
+
+.promo-banner p {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+/* Services */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.service {
+  background-color: #fff;
+  border: 4px solid #000;
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0 #000;
+  transition: transform 0.2s ease;
+}
+
+.service:hover {
+  transform: translateY(-0.25rem);
+}
+
+.kelontong h2 {
+  color: #2e7d32;
+}
+
+.wifi h2 {
+  color: #1565c0;
+}
+
+.bukalapak h2 {
+  color: #d32f2f;
+}
+
+.service h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* CTA Buttons */
+.cta {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.cta a {
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cta a[href*='wa'] {
+  background-color: #4caf50;
+}
+
+.cta a[href*='wa']:hover {
+  background-color: #388e3c;
+}
+
+.cta a[href*='instagram'] {
+  background-color: #ec407a;
+}
+
+.cta a[href*='instagram']:hover {
+  background-color: #d81b60;
+}
+
+.cta a[href*='/qr'] {
+  background-color: #2196f3;
+}
+
+.cta a[href*='/qr']:hover {
+  background-color: #1976d2;
+}
+
+/* Footer */
+footer {
+  margin-top: 4rem;
+  text-align: center;
+  font-weight: 600;
+  border-top: 4px solid #000;
+  padding-top: 1rem;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .title-section h1 {
+    font-size: 2.5rem;
+  }
+
+  .promo-banner p {
+    font-size: 1.1rem;
+  }
+}
