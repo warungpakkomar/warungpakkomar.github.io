@@ -8,7 +8,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <script src="/js/html5-qrcode.min.js"></script>
+    <script src="html5-qrcode.min.js"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -32,6 +32,7 @@
 
       <button id="start-scan">📷 Mulai Scan dengan kamera</button>
       <button id="stop-scan">⛔ Berhenti Scan</button>
+      <button id="open-browser">🌐 Buka di Browser</button>
 
       <p class="copy-right">© 2025 <a href="#">Warung Bu Komar</a> ⚡</p>
     </div>
@@ -41,15 +42,26 @@
       const reader = document.getElementById('reader');
       const startBtn = document.getElementById('start-scan');
       const stopBtn = document.getElementById('stop-scan');
-      const fileInput = document.getElementById('qr-file');
       const scanFrame = document.getElementById('scan-frame');
+      const openBrowserBtn = document.getElementById('open-browser');
 
+      // Tombol buka di browser bawaan
+      openBrowserBtn.addEventListener('click', () => {
+        const url = window.location.href;
+        try {
+          window.open(url, '_blank'); // cara umum buka tab baru
+        } catch (e) {
+          alert('Silakan buka halaman ini langsung dari browser HP kamu.');
+        }
+      });
+
+      // Tombol mulai scan
       startBtn.addEventListener('click', async () => {
         const cameras = await Html5Qrcode.getCameras();
         if (cameras && cameras.length) {
           reader.style.display = 'block';
-          scanFrame.style.display = 'none'; // sembunyikan frame
-          // Prioritaskan kamera belakang kalau ada
+          scanFrame.style.display = 'none';
+
           const backCam = cameras.find((cam) =>
             cam.label.toLowerCase().includes('back')
           );
@@ -64,15 +76,17 @@
             },
             (error) => console.log(error)
           );
+
           startBtn.style.display = 'none';
           stopBtn.style.display = 'inline-block';
         }
       });
 
+      // Tombol berhenti scan
       stopBtn.addEventListener('click', () => {
         html5QrCode.stop().then(() => {
           reader.style.display = 'none';
-          scanFrame.style.display = 'block'; // tampilkan frame lagi
+          scanFrame.style.display = 'block';
           startBtn.style.display = 'inline-block';
           stopBtn.style.display = 'none';
         });
